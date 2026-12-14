@@ -5,7 +5,7 @@
 // Datos: la pagina es estatica, no necesita seed.
 import { test, expect } from "@playwright/test";
 
-// Las seis secciones del reglamento, con el id del ancla que las apunta desde
+// Las secciones del reglamento, con el id del ancla que las apunta desde
 // el indice lateral.
 const SECCIONES = [
   { id: "r-formato", titulo: "FORMATO DE TORNEO" },
@@ -14,20 +14,21 @@ const SECCIONES = [
   { id: "r-juego", titulo: "EN LA PARTIDA" },
   { id: "r-conducta", titulo: "CONDUCTA" },
   { id: "r-resultados", titulo: "BRACKET Y RESULTADOS" },
+  { id: "r-dojo", titulo: "EVENTOS DOJO" },
 ];
 
 test.describe("TS-REG | Reglamento", () => {
   /**
-   * TC-REG-001 | La pagina carga con sus seis secciones
-   * Descripcion: /reglamento renderiza el titulo y las seis secciones de
+   * TC-REG-001 | La pagina carga con todas sus secciones
+   * Descripcion: /reglamento renderiza el titulo y todas las secciones de
    *   reglas.
    * Precondiciones: ninguna.
    * Pasos:
    *   1. Ir a /reglamento
-   * Resultado esperado: el h1 y los seis subtitulos estan visibles.
+   * Resultado esperado: el h1 y los subtitulos estan visibles.
    * Tecnica: cobertura de elementos | Prioridad: media
    */
-  test("TC-REG-001 | la pagina carga con sus seis secciones", async ({ page }) => {
+  test("TC-REG-001 | la pagina carga con todas sus secciones", async ({ page }) => {
     await page.goto("/reglamento");
 
     await expect(page.getByRole("heading", { level: 1, name: "REGLAMENTO" })).toBeVisible();
@@ -39,7 +40,7 @@ test.describe("TS-REG | Reglamento", () => {
 
   /**
    * TC-REG-002 | Los subtitulos entran con la animacion de la pagina
-   * Descripcion: los seis subtitulos de seccion usan la misma animacion de
+   * Descripcion: los subtitulos de seccion usan la misma animacion de
    *   entrada (fadeUp) que el resto de los elementos, con delay escalonado.
    *   Antes aparecian instantaneos mientras sus reglas todavia hacian fade.
    * Precondiciones: ninguna.
@@ -75,8 +76,23 @@ test.describe("TS-REG | Reglamento", () => {
     await page.goto("/reglamento");
 
     for (const seccion of SECCIONES) {
-      await expect(page.locator(`a[href="#${seccion.id}"]`)).toHaveCount(1);
+      await expect(page.locator(`aside a[href="#${seccion.id}"]`)).toHaveCount(1);
       await expect(page.locator(`#${seccion.id}`)).toHaveCount(1);
     }
+  });
+
+  test("TC-REG-004 | en móvil se puede saltar a las reglas exclusivas de Dojo", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/reglamento");
+
+    await page.getByRole("link", { name: "Ver reglas para eventos Dojo" }).click();
+    await expect(page).toHaveURL(/\/reglamento#r-dojo$/);
+
+    const dojo = page.locator("#r-dojo");
+    await expect(dojo.getByText("EVENTOS DOJO", { exact: true })).toBeVisible();
+    await expect(dojo).toContainText(/Top 4 o Top 8/i);
+    await expect(dojo).toContainText(/10 minutos/);
+    await expect(dojo).not.toContainText(/\b(?:master|challenger)\b/i);
+    await expect(page.locator("#r-equipamiento")).toContainText(/5 minutos/);
   });
 });
