@@ -6,6 +6,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import PageTransition from "@/components/ui/PageTransition";
 import { Toaster } from "react-hot-toast";
+import { archiveEnabled } from "@/lib/featureFlags";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -60,7 +61,7 @@ export default function RootLayout({ children }) {
         className={`${bebasNeue.variable} ${sourceSans3.variable} ${warsaw.variable} flex min-h-screen flex-col bg-black font-body antialiased`}
       >
         <Toaster />
-        <Navbar />
+        <Navbar showArchive={archiveEnabled} />
         <PageTransition>{children}</PageTransition>
         <Footer />
       </body>

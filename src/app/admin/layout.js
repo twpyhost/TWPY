@@ -3,6 +3,7 @@ import { getAdminUser } from "@/lib/adminAuth";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import AdminShell from "@/components/admin/AdminShell";
 import { obtenerLigaActual, contarPendientesVincularLiga } from "@/lib/ligaAdmin";
+import { archiveEnabled } from "@/lib/featureFlags";
 
 // Guard centralizado (antes duplicado en cada admin/*/page.js). Deja entrar a
 // cualquiera con acceso al panel; lo que separa superusuario de rol 'liga' es
@@ -43,6 +44,7 @@ export default async function AdminLayout({ children }) {
       ligaPendingCount={ligaPendingCount}
       userEmail={user.email}
       isAdmin={isAdmin}
+      showArchive={archiveEnabled}
       supabaseOk={ultimoHealth ? ultimoHealth.ok : null}
     >
       {children}

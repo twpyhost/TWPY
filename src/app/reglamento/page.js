@@ -3,8 +3,8 @@ import RibbonTag from "@/components/ui/RibbonTag";
 import { fadeDelay } from "@/lib/fadeDelay";
 
 const QUICK_FACTS = [
-  { label: "FORMATO", value: "ELIMINACIÓN DOBLE", detail: "FT2 en toda la llave" },
-  { label: "FINALES", value: "FT3", detail: "Winners, Losers y Grand Finals" },
+  { label: "FORMATO", value: "ELIMINACIÓN DOBLE", detail: "FT2 salvo las series finales" },
+  { label: "TRAMO FINAL", value: "FT3", detail: "Desde el Top 4 o el Top 8, según la organización" },
   { label: "INICIO", value: "15:00 HS", detail: "Puntual, salvo aviso de los organizadores" },
   { label: "BRACKET", value: "CHALLONGE", detail: "Barajado el día del torneo" },
 ];
@@ -16,7 +16,7 @@ const ACCENT_BORDER = {
 
 export const metadata = {
   title: "Reglamento",
-  description: "Reglamento oficial del circuito ranked de Tekken Warriors Paraguay.",
+  description: "Reglamento oficial de todos los torneos de Tekken Warriors Paraguay.",
 };
 
 const SECTIONS = [
@@ -30,8 +30,33 @@ const SECTIONS = [
         n: "01",
         content: (
           <>
-            <strong className="text-white">Eliminación doble a FT2.</strong> Winners Finals,
-            Losers Finals y Grand Finals se juegan a FT3.
+            <strong className="text-white">Doble eliminación.</strong> Todos empiezan en la llave
+            de ganadores. Con la primera derrota pasás a la llave de perdedores; con la segunda,
+            quedás fuera del torneo.
+          </>
+        ),
+      },
+      {
+        n: "02",
+        content: (
+          <>
+            <strong className="text-white">Series a FT2 o FT3.</strong> Gana quien llegue primero a
+            dos partidas (FT2) o tres (FT3). La organización define antes del inicio si se juega a
+            FT3 desde el Top 4 o Top 8. Por defecto se aplica el Top 4: van a FT3 la final de
+            ganadores, la semifinal y la final de perdedores, y la gran final. Con el Top 8
+            también van a FT3 las semifinales de ganadores, la primera ronda y los cuartos de final
+            de perdedores. Las demás series son a FT2.
+          </>
+        ),
+      },
+      {
+        n: "03",
+        content: (
+          <>
+            <strong className="text-white">Gran final y reinicio de la llave.</strong> Si quien
+            viene de ganadores gana la primera serie a FT3, se lleva el torneo. Si gana quien viene
+            de perdedores, se juega una segunda serie a FT3 que decide el torneo. Para esa segunda
+            serie se pueden elegir otros personajes y volver a usar las opciones previas al juego.
           </>
         ),
       },
@@ -44,7 +69,7 @@ const SECTIONS = [
     accent: "primary",
     rules: [
       {
-        n: "02",
+        n: "04",
         content: (
           <>
             El torneo inicia puntualmente a las <strong className="text-white">15:00 hs</strong>,
@@ -54,8 +79,18 @@ const SECTIONS = [
         ),
       },
       {
-        n: "03",
+        n: "05",
         content: "Los organizadores y ayudantes determinan en qué setup juega cada player.",
+      },
+      {
+        n: "06",
+        content: (
+          <>
+            <strong className="text-white">Llamado al puesto.</strong> Presentate listo para
+            jugar a la hora del llamado. Si no estás listo en los 10 minutos posteriores al
+            llamado, la organización puede darte por perdida la serie.
+          </>
+        ),
       },
     ],
   },
@@ -66,23 +101,34 @@ const SECTIONS = [
     accent: "primary",
     rules: [
       {
-        n: "04",
+        n: "07",
         content: (
           <>
-            Llevá tu propio control compatible con <strong className="text-white">PS5 o PC</strong>,
-            con sus cables USB y adaptadores, o tu propio arcade. Si no tenés control ni arcade,
-            coordiná con los demás participantes lo antes posible antes de que inicie el torneo.
+            Llevá tu propio control o arcade compatible con la plataforma anunciada, con sus cables
+            USB y adaptadores. Si no tenés control ni arcade, coordiná con los demás participantes
+            antes del inicio del torneo.
+            La administración no se hace responsable de los inconvenientes por no llevar equipo propio.
           </>
         ),
       },
       {
-        n: "05",
-        critical: true,
+        n: "08",
         content: (
           <>
-            Cuando un player llega al setup, su contrincante tiene <strong>5 minutos</strong> para
-            presentarse y comenzar el FT. Si no llega en ese plazo, o no consigue control o arcade
-            para jugar, queda descalificado. La administración no se hace responsable de los inconvenientes que puedan surgir por no llevar control o arcade propio.
+            <strong className="text-white">Plataforma.</strong> La organización elige entre
+            PlayStation 5, Xbox Series X|S o PC (Steam).
+          </>
+        ),
+      },
+      {
+        n: "09",
+        content: (
+          <>
+            <strong className="text-white">Controles.</strong> No se permite usar turbo, macros ni
+            funciones programadas fuera de las opciones del juego. Se prohíbe que una sola entrada
+            ejecute una secuencia, que un botón combine dirección y ataque, o que se usen
+            combinaciones que no se puedan asignar en el juego. La organización puede
+            inspeccionar el control y aplicar sanciones, incluida la descalificación.
           </>
         ),
       },
@@ -95,32 +141,108 @@ const SECTIONS = [
     accent: "cyan",
     rules: [
       {
-        n: "06",
+        n: "10",
         content: (
           <>
-            La elección de lado (<strong className="text-white">Player 1 o Player 2</strong>) se
-            define de común acuerdo. Si no hay acuerdo, se juega un FT3 de piedra, papel o tijera
-            (hakembó).
+            <strong className="text-white">Lado y selección inicial.</strong> Acordá con tu
+            rival quién juega a la izquierda (J1) y quién a la derecha (J2). Si no hay acuerdo,
+            el lado lo elige quien gane dos de tres en hakembó (piedra, papel o tijera).
+            Los lados se mantienen toda la serie. Cada jugador elige su personaje y el escenario
+            sale al azar. La serie comienza al entrar en la pantalla VS.
           </>
         ),
       },
       {
-        n: "07",
+        n: "11",
         content: (
           <>
-            Los stages se eligen <strong className="text-white">al azar</strong>. Quien pierde el
-            match puede cambiar de personaje si lo considera necesario, pero debe volver a poner
-            stage al azar. De lo contrario, los organizadores pueden intervenir y amonestar al
-            player por incumplimiento.
+            <strong className="text-white">Selección a ciegas.</strong> Antes de la primera
+            partida, cualquiera puede pedir que ambos le digan su personaje en privado a la
+            organización. El árbitro verifica ambas elecciones. Si alguien elige deliberadamente
+            un personaje distinto del que declaró, pierde esa partida.
           </>
         ),
       },
       {
-        n: "08",
+        n: "12",
         content: (
           <>
-            Solo se permiten los <strong className="text-white">costumes por defecto</strong> del
-            juego. Está prohibido el uso de costumes personalizados.
+            <strong className="text-white">Cambios entre partidas.</strong> Quien gana
+            mantiene su personaje hasta que pierda una partida. Quien pierde puede conservar el
+            personaje y sortear otro escenario, o cambiar de personaje y sortear otro escenario.
+          </>
+        ),
+      },
+      {
+        n: "13",
+        content: (
+          <>
+            <strong className="text-white">Configuración.</strong> Se juega en modo Versus (VS),
+            a tres rondas ganadas de cinco, con 60 segundos por ronda, escenario aleatorio e
+            indicadores de combate activados. Se usa la configuración de torneo predeterminada y
+            el ajuste predefinido 1 en la consola de transmisión. Se permite el Estilo especial
+            (Special Style).
+          </>
+        ),
+      },
+      {
+        n: "14",
+        content: (
+          <>
+            <strong className="text-white">Trajes.</strong> No se permite la personalización de
+            personajes. Se permiten los trajes predefinidos salvo los que Bandai Namco
+            Entertainment restrinja por dar una ventaja indebida. No se puede repetir el mismo
+            traje predefinido: si ambos quieren usarlo, quien gane una mano de hakembó se lo queda
+            durante toda la serie.
+            Si se usa un traje no permitido, la partida puede quedar sin puntuar. Uno de los
+            jugadores debe mantener la dirección hacia adelante durante las rondas restantes
+            para volver al menú y repetir la partida.
+          </>
+        ),
+      },
+      {
+        n: "15",
+        content: (
+          <>
+            <strong className="text-white">Personajes DLC.</strong> Se habilitan a partir de su
+            lanzamiento oficial para la zona horaria del evento, no durante el acceso anticipado.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    id: "r-arbitraje",
+    index: "05",
+    title: "INCIDENCIAS Y ARBITRAJE",
+    accent: "cyan",
+    rules: [
+      {
+        n: "16",
+        content: (
+          <>
+            <strong className="text-white">Resultado e infracciones.</strong> Gana la partida
+            quien indique el juego o a quien el árbitro adjudique la victoria por una infracción
+            del rival. Si el juego declara empate por doble K. O. o por agotarse el tiempo,
+            repetí la partida con los mismos personajes y sin sumar al marcador. Avisá de las
+            infracciones o interrupciones antes de empezar o reanudar una partida; si ocurre
+            durante el juego, avisá de inmediato. Si nadie reporta el incidente antes de que
+            termine la partida, el resultado cuenta.
+          </>
+        ),
+      },
+      {
+        n: "17",
+        content: (
+          <>
+            <strong className="text-white">Pausas e interrupciones.</strong> Quien causa una
+            pausa, incluso por desconexión de su control o por accidente, pierde la ronda. Si la
+            pausa ocurre durante un movimiento o animación y la ronda termina al reanudar sin
+            que nadie haga una entrada, se mantiene el resultado de la ronda. Si la interrupción
+            es ajena a ambos jugadores, como un fallo del juego o un control de otra persona,
+            el árbitro indica que se repita la partida y se restablezca el marcador de rondas.
+            Para restablecerlo, los jugadores mantienen la dirección hacia adelante cuando
+            corresponda para ceder las rondas necesarias.
           </>
         ),
       },
@@ -128,12 +250,12 @@ const SECTIONS = [
   },
   {
     id: "r-conducta",
-    index: "05",
+    index: "06",
     title: "CONDUCTA",
     accent: "primary",
     rules: [
       {
-        n: "09",
+        n: "18",
         content: (
           <>
             Se exige <strong className="text-white">buen comportamiento</strong> durante toda la
@@ -141,16 +263,30 @@ const SECTIONS = [
           </>
         ),
       },
+      {
+        n: "19",
+        content: (
+          <>
+            <strong className="text-white">Asesoramiento y notas.</strong> Si la organización no
+            publica otras reglas, cada jugador puede designar a una persona como entrenador.
+            Solo quien perdió la última partida puede consultar a su entrenador o leer notas
+            escritas: una vez por serie por cada opción, hasta un minuto por consulta o lectura.
+            No se permiten dispositivos electrónicos personales durante la serie. Recibir
+            consejos durante una partida puede costar esa partida; si se reincide tras una
+            advertencia arbitral, se pierde la siguiente.
+          </>
+        ),
+      },
     ],
   },
   {
     id: "r-resultados",
-    index: "06",
+    index: "07",
     title: "BRACKET Y RESULTADOS",
     accent: "primary",
     rules: [
       {
-        n: "10",
+        n: "20",
         content: (
           <>
             Los brackets se organizan vía <strong className="text-white">Challonge</strong> y se
@@ -159,7 +295,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "11",
+        n: "21",
         content:
           "Al terminar cada FT, acercate a los encargados del Challonge para reportar los resultados de las partidas.",
       },
@@ -181,8 +317,8 @@ export default function ReglamentoPage() {
               REGLAMENTO
             </h1>
             <p className="m-0 mt-2 max-w-[600px] font-body text-base leading-[1.6] text-white/70">
-              Reglas vigentes para todos los torneos ranked del circuito Tekken Warriors
-              Paraguay. Inscribirse implica aceptar cada punto de este reglamento.
+              Este reglamento se aplica a todos los torneos de Tekken Warriors Paraguay.
+              Inscribirse implica aceptarlo.
             </p>
           </div>
           <div className="flex flex-col items-start gap-0.5 border-l-[3px] border-primary-500 pl-4">
@@ -259,19 +395,14 @@ export default function ReglamentoPage() {
                         <div
                           key={rule.n}
                           style={fadeDelay(ruleIndex++, { step: 25, max: 300 })}
-                          className={`grid animate-fade-up grid-cols-[56px_1fr] items-start gap-4 border-l-[3px] px-5 py-4 transition-all duration-300 hover:translate-x-1.5 hover:bg-primary-500/10 ${ACCENT_BORDER[section.accent]} ${
-                            rule.critical ? "bg-primary-500/10" : "bg-white/[.04]"
-                          }`}
+                          className={`grid animate-fade-up grid-cols-[56px_1fr] items-start gap-4 border-l-[3px] bg-white/[.04] px-5 py-4 transition-all duration-300 hover:translate-x-1.5 hover:bg-primary-500/10 ${ACCENT_BORDER[section.accent]}`}
                         >
                           <span className="font-display text-4xl leading-[.8] text-white/25">
                             {rule.n}
                           </span>
-                          <div className="flex flex-col gap-2.5">
-                            {rule.critical && <RibbonTag variant="white">DESCALIFICACIÓN</RibbonTag>}
-                            <p className="m-0 font-body text-base leading-[1.62] text-white/90">
-                              {rule.content}
-                            </p>
-                          </div>
+                          <p className="m-0 font-body text-base leading-[1.62] text-white/90">
+                            {rule.content}
+                          </p>
                         </div>
                       ))}
                     </div>
