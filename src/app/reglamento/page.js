@@ -3,9 +3,9 @@ import RibbonTag from "@/components/ui/RibbonTag";
 import { fadeDelay } from "@/lib/fadeDelay";
 
 const QUICK_FACTS = [
-  { label: "FORMATO RANKED", value: "ELIMINACIÓN DOBLE", detail: "FT2 salvo las finales indicadas" },
-  { label: "FINALES RANKED", value: "FT3", detail: "Winners, Losers y Grand Finals" },
-  { label: "INICIO RANKED", value: "15:00 HS", detail: "Puntual, salvo aviso de los organizadores" },
+  { label: "FORMATO", value: "ELIMINACIÓN DOBLE", detail: "FT2 salvo las series finales" },
+  { label: "TRAMO FINAL", value: "FT3", detail: "Desde el Top 4 o el Top 8, según la organización" },
+  { label: "INICIO", value: "15:00 HS", detail: "Puntual, salvo aviso de los organizadores" },
   { label: "BRACKET", value: "CHALLONGE", detail: "Barajado el día del torneo" },
 ];
 
@@ -16,7 +16,7 @@ const ACCENT_BORDER = {
 
 export const metadata = {
   title: "Reglamento",
-  description: "Reglamento del circuito ranked y de los eventos Dojo de Tekken Warriors Paraguay.",
+  description: "Reglamento oficial de todos los torneos de Tekken Warriors Paraguay.",
 };
 
 const SECTIONS = [
@@ -38,17 +38,6 @@ const SECTIONS = [
       },
       {
         n: "02",
-        scope: "Ranked",
-        content: (
-          <>
-            <strong className="text-white">Series a FT2.</strong> La final de ganadores, la final
-            de perdedores y la gran final se juegan a FT3.
-          </>
-        ),
-      },
-      {
-        n: "03",
-        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Series a FT2 o FT3.</strong> Gana quien llegue primero a
@@ -61,8 +50,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "04",
-        scope: "Solo Dojo",
+        n: "03",
         content: (
           <>
             <strong className="text-white">Gran final y reinicio de la llave.</strong> Si quien
@@ -81,8 +69,7 @@ const SECTIONS = [
     accent: "primary",
     rules: [
       {
-        n: "05",
-        scope: "Ranked",
+        n: "04",
         content: (
           <>
             El torneo inicia puntualmente a las <strong className="text-white">15:00 hs</strong>,
@@ -92,24 +79,11 @@ const SECTIONS = [
         ),
       },
       {
-        n: "06",
+        n: "05",
         content: "Los organizadores y ayudantes determinan en qué setup juega cada player.",
       },
       {
-        n: "07",
-        scope: "Ranked",
-        critical: true,
-        content: (
-          <>
-            Cuando un player llega al setup, su contrincante tiene <strong>5 minutos</strong> para
-            presentarse y comenzar el FT. Si no llega en ese plazo, o no consigue control o arcade
-            para jugar, queda descalificado.
-          </>
-        ),
-      },
-      {
-        n: "08",
-        scope: "Solo Dojo",
+        n: "06",
         content: (
           <>
             <strong className="text-white">Llamado al puesto.</strong> Presentate listo para
@@ -127,19 +101,18 @@ const SECTIONS = [
     accent: "primary",
     rules: [
       {
-        n: "09",
+        n: "07",
         content: (
           <>
             Llevá tu propio control o arcade compatible con la plataforma anunciada, con sus cables
-            USB y adaptadores. En el circuito ranked se usa PS5 o PC. Si no tenés control ni
-            arcade, coordiná con los demás participantes lo antes posible antes del inicio.
+            USB y adaptadores. Si no tenés control ni arcade, coordiná con los demás participantes
+            antes del inicio del torneo.
             La administración no se hace responsable de los inconvenientes por no llevar equipo propio.
           </>
         ),
       },
       {
-        n: "10",
-        scope: "Solo Dojo",
+        n: "08",
         content: (
           <>
             <strong className="text-white">Plataforma.</strong> La organización elige entre
@@ -148,8 +121,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "11",
-        scope: "Solo Dojo",
+        n: "09",
         content: (
           <>
             <strong className="text-white">Controles.</strong> No se permite usar turbo, macros ni
@@ -169,19 +141,7 @@ const SECTIONS = [
     accent: "cyan",
     rules: [
       {
-        n: "12",
-        scope: "Ranked",
-        content: (
-          <>
-            La elección de lado (<strong className="text-white">Player 1 o Player 2</strong>) se
-            define de común acuerdo. Si no hay acuerdo, se juega un FT3 de piedra, papel o tijera
-            (hakembó).
-          </>
-        ),
-      },
-      {
-        n: "13",
-        scope: "Solo Dojo",
+        n: "10",
         content: (
           <>
             <strong className="text-white">Lado y selección inicial.</strong> Acordá con tu
@@ -193,8 +153,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "14",
-        scope: "Solo Dojo",
+        n: "11",
         content: (
           <>
             <strong className="text-white">Selección a ciegas.</strong> Antes de la primera
@@ -205,20 +164,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "15",
-        scope: "Ranked",
-        content: (
-          <>
-            Los stages se eligen <strong className="text-white">al azar</strong>. Quien pierde el
-            match puede cambiar de personaje si lo considera necesario, pero debe volver a poner
-            stage al azar. De lo contrario, los organizadores pueden intervenir y amonestar al
-            player por incumplimiento.
-          </>
-        ),
-      },
-      {
-        n: "16",
-        scope: "Solo Dojo",
+        n: "12",
         content: (
           <>
             <strong className="text-white">Cambios entre partidas.</strong> Quien gana
@@ -228,8 +174,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "17",
-        scope: "Solo Dojo",
+        n: "13",
         content: (
           <>
             <strong className="text-white">Configuración.</strong> Se juega en modo Versus (VS),
@@ -241,18 +186,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "18",
-        scope: "Ranked",
-        content: (
-          <>
-            Solo se permiten los <strong className="text-white">costumes por defecto</strong> del
-            juego. Está prohibido el uso de costumes personalizados.
-          </>
-        ),
-      },
-      {
-        n: "19",
-        scope: "Solo Dojo",
+        n: "14",
         content: (
           <>
             <strong className="text-white">Trajes.</strong> No se permite la personalización de
@@ -267,8 +201,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "20",
-        scope: "Solo Dojo",
+        n: "15",
         content: (
           <>
             <strong className="text-white">Personajes DLC.</strong> Se habilitan a partir de su
@@ -285,8 +218,7 @@ const SECTIONS = [
     accent: "cyan",
     rules: [
       {
-        n: "21",
-        scope: "Solo Dojo",
+        n: "16",
         content: (
           <>
             <strong className="text-white">Resultado e infracciones.</strong> Gana la partida
@@ -300,8 +232,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "22",
-        scope: "Solo Dojo",
+        n: "17",
         content: (
           <>
             <strong className="text-white">Pausas e interrupciones.</strong> Quien causa una
@@ -324,7 +255,7 @@ const SECTIONS = [
     accent: "primary",
     rules: [
       {
-        n: "23",
+        n: "18",
         content: (
           <>
             Se exige <strong className="text-white">buen comportamiento</strong> durante toda la
@@ -333,8 +264,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "24",
-        scope: "Solo Dojo",
+        n: "19",
         content: (
           <>
             <strong className="text-white">Asesoramiento y notas.</strong> Si la organización no
@@ -356,7 +286,7 @@ const SECTIONS = [
     accent: "primary",
     rules: [
       {
-        n: "25",
+        n: "20",
         content: (
           <>
             Los brackets se organizan vía <strong className="text-white">Challonge</strong> y se
@@ -365,7 +295,7 @@ const SECTIONS = [
         ),
       },
       {
-        n: "26",
+        n: "21",
         content:
           "Al terminar cada FT, acercate a los encargados del Challonge para reportar los resultados de las partidas.",
       },
@@ -387,9 +317,8 @@ export default function ReglamentoPage() {
               REGLAMENTO
             </h1>
             <p className="m-0 mt-2 max-w-[600px] font-body text-base leading-[1.6] text-white/70">
-              Reglamento de Tekken Warriors Paraguay. Las reglas marcadas «Solo Dojo» o «Ranked»
-              se aplican únicamente a esa modalidad. Las demás son comunes. Inscribirse implica
-              aceptar el reglamento.
+              Este reglamento se aplica a todos los torneos de Tekken Warriors Paraguay.
+              Inscribirse implica aceptarlo.
             </p>
           </div>
           <div className="flex flex-col items-start gap-0.5 border-l-[3px] border-primary-500 pl-4">
@@ -466,24 +395,14 @@ export default function ReglamentoPage() {
                         <div
                           key={rule.n}
                           style={fadeDelay(ruleIndex++, { step: 25, max: 300 })}
-                          className={`grid animate-fade-up grid-cols-[56px_1fr] items-start gap-4 border-l-[3px] px-5 py-4 transition-all duration-300 hover:translate-x-1.5 hover:bg-primary-500/10 ${ACCENT_BORDER[section.accent]} ${
-                            rule.critical ? "bg-primary-500/10" : "bg-white/[.04]"
-                          }`}
+                          className={`grid animate-fade-up grid-cols-[56px_1fr] items-start gap-4 border-l-[3px] bg-white/[.04] px-5 py-4 transition-all duration-300 hover:translate-x-1.5 hover:bg-primary-500/10 ${ACCENT_BORDER[section.accent]}`}
                         >
                           <span className="font-display text-4xl leading-[.8] text-white/25">
                             {rule.n}
                           </span>
-                          <div className="flex flex-col gap-2.5">
-                            {rule.critical && <RibbonTag variant="white">DESCALIFICACIÓN</RibbonTag>}
-                            <p className="m-0 font-body text-base leading-[1.62] text-white/90">
-                              {rule.scope && (
-                                <>
-                                  <strong className="text-white/75">{rule.scope}:</strong>{" "}
-                                </>
-                              )}
-                              {rule.content}
-                            </p>
-                          </div>
+                          <p className="m-0 font-body text-base leading-[1.62] text-white/90">
+                            {rule.content}
+                          </p>
                         </div>
                       ))}
                     </div>

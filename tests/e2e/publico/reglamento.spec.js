@@ -81,14 +81,19 @@ test.describe("TS-REG | Reglamento", () => {
     }
   });
 
-  test("TC-REG-004 | cada regla Dojo aparece en la cláusula que le corresponde", async ({ page }) => {
+  test("TC-REG-004 | el reglamento es común y organiza las reglas por tema", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/reglamento");
+
+    const reglamento = page.locator("body");
+    await expect(reglamento).toContainText("se aplica a todos los torneos");
+    await expect(reglamento).not.toContainText(/\b(?:ranked|dojo|master|challenger)\b/i);
 
     const reglasPorClausula = [
       ["#r-formato", "Top 4 o Top 8"],
       ["#r-horarios", "10 minutos"],
       ["#r-equipamiento", "macros"],
+      ["#r-juego", "dos de tres en hakembó"],
       ["#r-juego", "Selección a ciegas"],
       ["#r-arbitraje", "Pausas e interrupciones"],
       ["#r-conducta", "Asesoramiento y notas"],
@@ -97,12 +102,9 @@ test.describe("TS-REG | Reglamento", () => {
     for (const [clausula, texto] of reglasPorClausula) {
       const regla = page.locator(`${clausula} p`).filter({ hasText: texto });
       await expect(regla).toBeVisible();
-      await expect(regla).toContainText("Solo Dojo:");
     }
 
-    const plazoRanked = page.locator("#r-horarios p").filter({ hasText: "5 minutos" });
-    await expect(plazoRanked).toContainText("Ranked:");
-    await expect(page.locator("aside a[href='#r-dojo']")).toHaveCount(0);
-    await expect(page.locator("body")).not.toContainText(/\b(?:master|challenger)\b/i);
+    await expect(page.locator("#r-horarios")).not.toContainText("5 minutos");
+    await expect(page.locator("#r-juego")).not.toContainText("FT3 de piedra");
   });
 });
