@@ -12,9 +12,9 @@ const SECCIONES = [
   { id: "r-horarios", titulo: "HORARIOS Y SETUPS" },
   { id: "r-equipamiento", titulo: "EQUIPAMIENTO" },
   { id: "r-juego", titulo: "EN LA PARTIDA" },
+  { id: "r-arbitraje", titulo: "INCIDENCIAS Y ARBITRAJE" },
   { id: "r-conducta", titulo: "CONDUCTA" },
   { id: "r-resultados", titulo: "BRACKET Y RESULTADOS" },
-  { id: "r-dojo", titulo: "EVENTOS DOJO" },
 ];
 
 test.describe("TS-REG | Reglamento", () => {
@@ -81,18 +81,28 @@ test.describe("TS-REG | Reglamento", () => {
     }
   });
 
-  test("TC-REG-004 | en móvil se puede saltar a las reglas exclusivas de Dojo", async ({ page }) => {
+  test("TC-REG-004 | cada regla Dojo aparece en la cláusula que le corresponde", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/reglamento");
 
-    await page.getByRole("link", { name: "Ver reglas para eventos Dojo" }).click();
-    await expect(page).toHaveURL(/\/reglamento#r-dojo$/);
+    const reglasPorClausula = [
+      ["#r-formato", "Top 4 o Top 8"],
+      ["#r-horarios", "10 minutos"],
+      ["#r-equipamiento", "macros"],
+      ["#r-juego", "Selección a ciegas"],
+      ["#r-arbitraje", "Pausas e interrupciones"],
+      ["#r-conducta", "Asesoramiento y notas"],
+    ];
 
-    const dojo = page.locator("#r-dojo");
-    await expect(dojo.getByText("EVENTOS DOJO", { exact: true })).toBeVisible();
-    await expect(dojo).toContainText(/Top 4 o Top 8/i);
-    await expect(dojo).toContainText(/10 minutos/);
-    await expect(dojo).not.toContainText(/\b(?:master|challenger)\b/i);
-    await expect(page.locator("#r-equipamiento")).toContainText(/5 minutos/);
+    for (const [clausula, texto] of reglasPorClausula) {
+      const regla = page.locator(`${clausula} p`).filter({ hasText: texto });
+      await expect(regla).toBeVisible();
+      await expect(regla).toContainText("Solo Dojo:");
+    }
+
+    const plazoRanked = page.locator("#r-horarios p").filter({ hasText: "5 minutos" });
+    await expect(plazoRanked).toContainText("Ranked:");
+    await expect(page.locator("aside a[href='#r-dojo']")).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText(/\b(?:master|challenger)\b/i);
   });
 });

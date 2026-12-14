@@ -5,7 +5,7 @@ import { fadeDelay } from "@/lib/fadeDelay";
 const QUICK_FACTS = [
   { label: "FORMATO RANKED", value: "ELIMINACIÓN DOBLE", detail: "FT2 salvo las finales indicadas" },
   { label: "FINALES RANKED", value: "FT3", detail: "Winners, Losers y Grand Finals" },
-  { label: "INICIO", value: "15:00 HS", detail: "Puntual, salvo aviso de los organizadores" },
+  { label: "INICIO RANKED", value: "15:00 HS", detail: "Puntual, salvo aviso de los organizadores" },
   { label: "BRACKET", value: "CHALLONGE", detail: "Barajado el día del torneo" },
 ];
 
@@ -30,151 +30,6 @@ const SECTIONS = [
         n: "01",
         content: (
           <>
-            <strong className="text-white">Eliminación doble a FT2.</strong> Winners Finals,
-            Losers Finals y Grand Finals se juegan a FT3.
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    id: "r-horarios",
-    index: "02",
-    title: "HORARIOS Y SETUPS",
-    accent: "primary",
-    rules: [
-      {
-        n: "02",
-        content: (
-          <>
-            El torneo inicia puntualmente a las <strong className="text-white">15:00 hs</strong>,
-            salvo que los organizadores dispongan lo contrario por problemas logísticos u otros
-            inconvenientes.
-          </>
-        ),
-      },
-      {
-        n: "03",
-        content: "Los organizadores y ayudantes determinan en qué setup juega cada player.",
-      },
-    ],
-  },
-  {
-    id: "r-equipamiento",
-    index: "03",
-    title: "EQUIPAMIENTO",
-    accent: "primary",
-    rules: [
-      {
-        n: "04",
-        content: (
-          <>
-            Llevá tu propio control compatible con <strong className="text-white">PS5 o PC</strong>,
-            con sus cables USB y adaptadores, o tu propio arcade. Si no tenés control ni arcade,
-            coordiná con los demás participantes lo antes posible antes de que inicie el torneo.
-          </>
-        ),
-      },
-      {
-        n: "05",
-        critical: true,
-        content: (
-          <>
-            Cuando un player llega al setup, su contrincante tiene <strong>5 minutos</strong> para
-            presentarse y comenzar el FT. Si no llega en ese plazo, o no consigue control o arcade
-            para jugar, queda descalificado. La administración no se hace responsable de los inconvenientes que puedan surgir por no llevar control o arcade propio.
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    id: "r-juego",
-    index: "04",
-    title: "EN LA PARTIDA",
-    accent: "cyan",
-    rules: [
-      {
-        n: "06",
-        content: (
-          <>
-            La elección de lado (<strong className="text-white">Player 1 o Player 2</strong>) se
-            define de común acuerdo. Si no hay acuerdo, se juega un FT3 de piedra, papel o tijera
-            (hakembó).
-          </>
-        ),
-      },
-      {
-        n: "07",
-        content: (
-          <>
-            Los stages se eligen <strong className="text-white">al azar</strong>. Quien pierde el
-            match puede cambiar de personaje si lo considera necesario, pero debe volver a poner
-            stage al azar. De lo contrario, los organizadores pueden intervenir y amonestar al
-            player por incumplimiento.
-          </>
-        ),
-      },
-      {
-        n: "08",
-        content: (
-          <>
-            Solo se permiten los <strong className="text-white">costumes por defecto</strong> del
-            juego. Está prohibido el uso de costumes personalizados.
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    id: "r-conducta",
-    index: "05",
-    title: "CONDUCTA",
-    accent: "primary",
-    rules: [
-      {
-        n: "09",
-        content: (
-          <>
-            Se exige <strong className="text-white">buen comportamiento</strong> durante toda la
-            realización de los torneos.
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    id: "r-resultados",
-    index: "06",
-    title: "BRACKET Y RESULTADOS",
-    accent: "primary",
-    rules: [
-      {
-        n: "10",
-        content: (
-          <>
-            Los brackets se organizan vía <strong className="text-white">Challonge</strong> y se
-            barajan el día del torneo con las personas que abonaron la inscripción.
-          </>
-        ),
-      },
-      {
-        n: "11",
-        content:
-          "Al terminar cada FT, acercate a los encargados del Challonge para reportar los resultados de las partidas.",
-      },
-    ],
-  },
-  {
-    id: "r-dojo",
-    index: "07",
-    title: "EVENTOS DOJO",
-    accent: "cyan",
-    rules: [
-      {
-        n: "12",
-        content: (
-          <>
             <strong className="text-white">Doble eliminación.</strong> Todos empiezan en la llave
             de ganadores. Con la primera derrota pasás a la llave de perdedores; con la segunda,
             quedás fuera del torneo.
@@ -182,7 +37,18 @@ const SECTIONS = [
         ),
       },
       {
-        n: "13",
+        n: "02",
+        scope: "Ranked",
+        content: (
+          <>
+            <strong className="text-white">Series a FT2.</strong> La final de ganadores, la final
+            de perdedores y la gran final se juegan a FT3.
+          </>
+        ),
+      },
+      {
+        n: "03",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Series a FT2 o FT3.</strong> Gana quien llegue primero a
@@ -195,7 +61,8 @@ const SECTIONS = [
         ),
       },
       {
-        n: "14",
+        n: "04",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Gran final y reinicio de la llave.</strong> Si quien
@@ -205,8 +72,44 @@ const SECTIONS = [
           </>
         ),
       },
+    ],
+  },
+  {
+    id: "r-horarios",
+    index: "02",
+    title: "HORARIOS Y SETUPS",
+    accent: "primary",
+    rules: [
       {
-        n: "15",
+        n: "05",
+        scope: "Ranked",
+        content: (
+          <>
+            El torneo inicia puntualmente a las <strong className="text-white">15:00 hs</strong>,
+            salvo que los organizadores dispongan lo contrario por problemas logísticos u otros
+            inconvenientes.
+          </>
+        ),
+      },
+      {
+        n: "06",
+        content: "Los organizadores y ayudantes determinan en qué setup juega cada player.",
+      },
+      {
+        n: "07",
+        scope: "Ranked",
+        critical: true,
+        content: (
+          <>
+            Cuando un player llega al setup, su contrincante tiene <strong>5 minutos</strong> para
+            presentarse y comenzar el FT. Si no llega en ese plazo, o no consigue control o arcade
+            para jugar, queda descalificado.
+          </>
+        ),
+      },
+      {
+        n: "08",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Llamado al puesto.</strong> Presentate listo para
@@ -215,8 +118,70 @@ const SECTIONS = [
           </>
         ),
       },
+    ],
+  },
+  {
+    id: "r-equipamiento",
+    index: "03",
+    title: "EQUIPAMIENTO",
+    accent: "primary",
+    rules: [
       {
-        n: "16",
+        n: "09",
+        content: (
+          <>
+            Llevá tu propio control o arcade compatible con la plataforma anunciada, con sus cables
+            USB y adaptadores. En el circuito ranked se usa PS5 o PC. Si no tenés control ni
+            arcade, coordiná con los demás participantes lo antes posible antes del inicio.
+            La administración no se hace responsable de los inconvenientes por no llevar equipo propio.
+          </>
+        ),
+      },
+      {
+        n: "10",
+        scope: "Solo Dojo",
+        content: (
+          <>
+            <strong className="text-white">Plataforma.</strong> La organización elige entre
+            PlayStation 5, Xbox Series X|S o PC (Steam).
+          </>
+        ),
+      },
+      {
+        n: "11",
+        scope: "Solo Dojo",
+        content: (
+          <>
+            <strong className="text-white">Controles.</strong> No se permite usar turbo, macros ni
+            funciones programadas fuera de las opciones del juego. Se prohíbe que una sola entrada
+            ejecute una secuencia, que un botón combine dirección y ataque, o que se usen
+            combinaciones que no se puedan asignar en el juego. La organización puede
+            inspeccionar el control y aplicar sanciones, incluida la descalificación.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    id: "r-juego",
+    index: "04",
+    title: "EN LA PARTIDA",
+    accent: "cyan",
+    rules: [
+      {
+        n: "12",
+        scope: "Ranked",
+        content: (
+          <>
+            La elección de lado (<strong className="text-white">Player 1 o Player 2</strong>) se
+            define de común acuerdo. Si no hay acuerdo, se juega un FT3 de piedra, papel o tijera
+            (hakembó).
+          </>
+        ),
+      },
+      {
+        n: "13",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Lado y selección inicial.</strong> Acordá con tu
@@ -228,7 +193,8 @@ const SECTIONS = [
         ),
       },
       {
-        n: "17",
+        n: "14",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Selección a ciegas.</strong> Antes de la primera
@@ -239,7 +205,20 @@ const SECTIONS = [
         ),
       },
       {
-        n: "18",
+        n: "15",
+        scope: "Ranked",
+        content: (
+          <>
+            Los stages se eligen <strong className="text-white">al azar</strong>. Quien pierde el
+            match puede cambiar de personaje si lo considera necesario, pero debe volver a poner
+            stage al azar. De lo contrario, los organizadores pueden intervenir y amonestar al
+            player por incumplimiento.
+          </>
+        ),
+      },
+      {
+        n: "16",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Cambios entre partidas.</strong> Quien gana
@@ -249,20 +228,31 @@ const SECTIONS = [
         ),
       },
       {
-        n: "19",
+        n: "17",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Configuración.</strong> Se juega en modo Versus (VS),
             a tres rondas ganadas de cinco, con 60 segundos por ronda, escenario aleatorio e
             indicadores de combate activados. Se usa la configuración de torneo predeterminada y
             el ajuste predefinido 1 en la consola de transmisión. Se permite el Estilo especial
-            (Special Style). La organización elige la plataforma: PlayStation 5, Xbox Series X|S
-            o PC (Steam).
+            (Special Style).
           </>
         ),
       },
       {
-        n: "20",
+        n: "18",
+        scope: "Ranked",
+        content: (
+          <>
+            Solo se permiten los <strong className="text-white">costumes por defecto</strong> del
+            juego. Está prohibido el uso de costumes personalizados.
+          </>
+        ),
+      },
+      {
+        n: "19",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Trajes.</strong> No se permite la personalización de
@@ -277,7 +267,26 @@ const SECTIONS = [
         ),
       },
       {
+        n: "20",
+        scope: "Solo Dojo",
+        content: (
+          <>
+            <strong className="text-white">Personajes DLC.</strong> Se habilitan a partir de su
+            lanzamiento oficial para la zona horaria del evento, no durante el acceso anticipado.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    id: "r-arbitraje",
+    index: "05",
+    title: "INCIDENCIAS Y ARBITRAJE",
+    accent: "cyan",
+    rules: [
+      {
         n: "21",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Resultado e infracciones.</strong> Gana la partida
@@ -292,6 +301,7 @@ const SECTIONS = [
       },
       {
         n: "22",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Pausas e interrupciones.</strong> Quien causa una
@@ -305,8 +315,26 @@ const SECTIONS = [
           </>
         ),
       },
+    ],
+  },
+  {
+    id: "r-conducta",
+    index: "06",
+    title: "CONDUCTA",
+    accent: "primary",
+    rules: [
       {
         n: "23",
+        content: (
+          <>
+            Se exige <strong className="text-white">buen comportamiento</strong> durante toda la
+            realización de los torneos.
+          </>
+        ),
+      },
+      {
+        n: "24",
+        scope: "Solo Dojo",
         content: (
           <>
             <strong className="text-white">Asesoramiento y notas.</strong> Si la organización no
@@ -319,26 +347,27 @@ const SECTIONS = [
           </>
         ),
       },
-      {
-        n: "24",
-        content: (
-          <>
-            <strong className="text-white">Controles.</strong> No se permite usar turbo, macros ni
-            funciones programadas fuera de las opciones del juego. Se prohíbe que una sola entrada
-            ejecute una secuencia, que un botón combine dirección y ataque, o que se usen
-            combinaciones que no se puedan asignar en el juego. La organización puede
-            inspeccionar el control y aplicar sanciones, incluida la descalificación.
-          </>
-        ),
-      },
+    ],
+  },
+  {
+    id: "r-resultados",
+    index: "07",
+    title: "BRACKET Y RESULTADOS",
+    accent: "primary",
+    rules: [
       {
         n: "25",
         content: (
           <>
-            <strong className="text-white">Personajes DLC.</strong> Se habilitan a partir de su
-            lanzamiento oficial para la zona horaria del evento, no durante el acceso anticipado.
+            Los brackets se organizan vía <strong className="text-white">Challonge</strong> y se
+            barajan el día del torneo con las personas que abonaron la inscripción.
           </>
         ),
+      },
+      {
+        n: "26",
+        content:
+          "Al terminar cada FT, acercate a los encargados del Challonge para reportar los resultados de las partidas.",
       },
     ],
   },
@@ -358,12 +387,10 @@ export default function ReglamentoPage() {
               REGLAMENTO
             </h1>
             <p className="m-0 mt-2 max-w-[600px] font-body text-base leading-[1.6] text-white/70">
-              Reglas del circuito ranked de Tekken Warriors Paraguay. En eventos Dojo, las reglas
-              específicas prevalecen si hay diferencias. Inscribirse implica aceptar el reglamento.
+              Reglamento de Tekken Warriors Paraguay. Las reglas marcadas «Solo Dojo» o «Ranked»
+              se aplican únicamente a esa modalidad. Las demás son comunes. Inscribirse implica
+              aceptar el reglamento.
             </p>
-            <a href="#r-dojo" className="self-start text-sm text-white underline underline-offset-4">
-              Ver reglas para eventos Dojo
-            </a>
           </div>
           <div className="flex flex-col items-start gap-0.5 border-l-[3px] border-primary-500 pl-4">
             <span className="font-display text-[56px] leading-[.9]">{totalRules}</span>
@@ -449,6 +476,11 @@ export default function ReglamentoPage() {
                           <div className="flex flex-col gap-2.5">
                             {rule.critical && <RibbonTag variant="white">DESCALIFICACIÓN</RibbonTag>}
                             <p className="m-0 font-body text-base leading-[1.62] text-white/90">
+                              {rule.scope && (
+                                <>
+                                  <strong className="text-white/75">{rule.scope}:</strong>{" "}
+                                </>
+                              )}
                               {rule.content}
                             </p>
                           </div>
