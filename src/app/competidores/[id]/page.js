@@ -11,6 +11,7 @@ import PlayerSummary from "@/components/players/PlayerSummary";
 import PlayerResults from "@/components/players/PlayerResults";
 import RankingTimeline from "@/components/players/RankingTimeline";
 import ShareResults from "@/components/share/ShareResults";
+import { resultsCardsEnabled } from "@/lib/featureFlags";
 
 export const revalidate = 60;
 
@@ -23,7 +24,9 @@ export async function generateMetadata({ params, searchParams }) {
         title: profile.displayName,
         description: `Perfil y resultados de ${profile.displayName} en Tekken Warriors Paraguay.`,
         alternates: { canonical: `/competidores/${profile.id}` },
-        openGraph: { images: [{ url: `/api/cards/jugadores/${profile.id}?year=${profile.season}&format=landscape`, width: 1200, height: 630 }] },
+        ...(resultsCardsEnabled && {
+          openGraph: { images: [{ url: `/api/cards/jugadores/${profile.id}?year=${profile.season}&format=landscape`, width: 1200, height: 630 }] },
+        }),
       }
     : { title: "Competidor" };
 }
@@ -67,7 +70,9 @@ export default async function PlayerProfilePage({ params, searchParams }) {
           </nav>
           <PlayerResults results={profile.results} />
           <RankingTimeline series={series} year={profile.season} cuts={cuts} />
-          <ShareResults resourceType="jugador" resourceId={profile.id} year={profile.season} />
+          {resultsCardsEnabled && (
+            <ShareResults resourceType="jugador" resourceId={profile.id} year={profile.season} />
+          )}
           <Link
             href="/competidores"
             className="w-fit font-display text-lg text-tekken-blue-400"

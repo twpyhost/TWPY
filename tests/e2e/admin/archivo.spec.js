@@ -2,6 +2,9 @@ import { test, expect } from "@playwright/test";
 import { getServiceClient } from "../../testSupabase.js";
 import sharp from "sharp";
 import { cleanupArchiveMedia } from "../../../src/lib/archiveMedia.js";
+
+test.skip(process.env.ENABLE_COMMUNITY_ARCHIVE !== "true", "Archivo en pausa");
+
 const slug = `editor-${Date.now()}`;
 test("text remains editable when a recap has a large gallery", async ({
   page,

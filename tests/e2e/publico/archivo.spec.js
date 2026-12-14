@@ -5,6 +5,9 @@ import {
   uploadArchiveMedia,
   cleanupArchiveMedia,
 } from "../../../src/lib/archiveMedia.js";
+
+test.skip(process.env.ENABLE_COMMUNITY_ARCHIVE !== "true", "Archivo en pausa");
+
 const db = getServiceClient();
 const slug = `public-archive-${Date.now()}`;
 let entry;

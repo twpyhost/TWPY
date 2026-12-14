@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+
+test.skip(process.env.ENABLE_COMMUNITY_ARCHIVE !== "true", "Archivo en pausa");
+
 test("Liga role cannot edit archive or upload media", async ({
   page,
   request,

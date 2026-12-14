@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { name: "TORNEOS", href: "/torneos" },
   { name: "LIGA", href: "/liga" },
   { name: "COMPETIDORES", href: "/competidores" },
-  { name: "ARCHIVO", href: "/archivo" },
+  { name: "ARCHIVO", href: "/archivo", archive: true },
   { name: "REGLAMENTO", href: "/reglamento" },
 ];
 
@@ -25,7 +25,7 @@ const NAV_ITEMS = [
 const AUTH_INVITADO = { name: "BLACKHAND", href: "/auth/login" };
 const AUTH_ADMIN = { name: "ADMIN", href: "/admin" };
 
-export default function Navbar() {
+export default function Navbar({ showArchive = false }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { user } = useUserSession();
@@ -50,7 +50,7 @@ export default function Navbar() {
               : "pointer-events-none flex -translate-y-2 opacity-0 min-[1080px]:pointer-events-auto min-[1080px]:translate-y-0 min-[1080px]:opacity-100"
           } absolute left-0 right-0 top-[76px] flex-col gap-1 border-b border-white/10 bg-black px-5 py-4 shadow-lg transition-all duration-300 ease-in-out min-[1080px]:static min-[1080px]:flex-row min-[1080px]:items-center min-[1080px]:gap-8 min-[1080px]:border-0 min-[1080px]:bg-transparent min-[1080px]:p-0 min-[1080px]:shadow-none`}
         >
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.filter((item) => !item.archive || showArchive).map((item) => (
             <Link
               key={item.href}
               href={item.href}

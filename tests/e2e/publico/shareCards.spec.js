@@ -7,6 +7,8 @@ import {
   nombreJugador,
 } from "../fixtures/datos.js";
 
+test.skip(process.env.ENABLE_RESULTS_CARDS !== "true", "Tarjetas en pausa");
+
 test("PNG de torneo y jugador en ambos formatos con cabeceras y limites", async ({
   request,
 }) => {

@@ -10,7 +10,7 @@ import StatusDot from "@/components/ui/StatusDot";
 // `soloAdmin: true` = seccion exclusiva del superusuario. El rol 'liga' solo
 // ve Liga (ver migracion 0014 y requireSuperusuario()).
 const NAV_ITEMS = [
-  { href: "/admin/archivo", label: "Archivo", soloAdmin: true, icon: <span aria-hidden="true">▤</span> },
+  { href: "/admin/archivo", label: "Archivo", soloAdmin: true, archive: true, icon: <span aria-hidden="true">▤</span> },
   {
     href: "/admin/identidades",
     label: "Identidades",
@@ -157,13 +157,16 @@ export default function AdminShell({
   ligaPendingCount = 0,
   userEmail = "",
   isAdmin = false,
+  showArchive = false,
   supabaseOk = null,
 }) {
   const pathname = usePathname();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const navItems = isAdmin ? NAV_ITEMS : NAV_ITEMS.filter((item) => !item.soloAdmin);
+  const navItems = NAV_ITEMS.filter(
+    (item) => (!item.soloAdmin || isAdmin) && (!item.archive || showArchive),
+  );
   const activeItem = navItems.find((item) => pathname?.startsWith(item.href));
   const sectionTitle = activeItem?.label ?? "Admin";
 

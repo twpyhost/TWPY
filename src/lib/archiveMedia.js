@@ -1,4 +1,3 @@
-import sharp from "sharp";
 import { isArchiveId } from "./archive.js";
 export const ARCHIVE_BUCKET = "archive-media";
 export const ARCHIVE_TTL = 900;
@@ -18,6 +17,7 @@ export async function validateArchiveAsset({ bytes, mime, size }) {
     "image/webp": "webp",
   };
   if (!formats[mime]) return fail("Solo JPEG, PNG o WebP");
+  const { default: sharp } = await import("sharp");
   try {
     const image = sharp(bytes, {
       limitInputPixels: 20_000_000,
